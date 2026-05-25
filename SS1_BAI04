@@ -1,0 +1,29 @@
+def nhap_sinh_hieu():
+    print("--- HỆ THỐNG TIẾP NHẬN & CHUẨN HÓA SINH HIỆU ---")
+    ma_bn = input("Nhập mã bệnh nhân: ")
+    
+    # Sử dụng vòng lặp để đảm bảo dữ liệu đầu vào luôn đúng
+    while True:
+        try:
+            nhiet_do = float(input("Nhập nhiệt độ (°C): "))
+            nhip_tim = int(input("Nhập nhịp tim (nhịp/phút): "))
+            break # Thoát vòng lặp nếu nhập đúng
+        except ValueError:
+            print("LỖI: Dữ liệu không hợp lệ! Vui lòng nhập số cho nhiệt độ và nhịp tim.")
+
+    # Hiển thị kết quả
+    print("\n--- KẾT QUẢ CHUẨN HÓA DỮ LIỆU ---")
+    print(f"Mã bệnh nhân: {ma_bn}")
+    print(f"Nhiệt độ cơ thể: {nhiet_do} độ C")
+    print(f"-> Kiểu dữ liệu hệ thống ghi nhận: {type(nhiet_do)}")
+    print(f"Nhịp tim: {nhip_tim} nhịp/phút")
+    print(f"-> Kiểu dữ liệu hệ thống ghi nhận: {type(nhip_tim)}")
+    print("-" * 40)
+    print("Thông báo: Dữ liệu hợp lệ. Màn hình Monitor đã sẵn sàng kết nối!")
+
+if __name__ == "__main__":
+    nhap_sinh_hieu()
+
+# Phân tích và Đề xuất giải phápInput/Output:Input: Mã bệnh nhân (string), Nhiệt độ (nhập dưới dạng chuỗi, cần chuyển thành float), Nhịp tim (nhập dưới dạng chuỗi, cần chuyển thành int).Output: Thông tin bệnh nhân đã được xác nhận kiểu dữ liệu (đúng chuẩn để Monitor vẽ biểu đồ).So sánh 2 giải pháp ép kiểu:Tiêu chíGiải pháp 1: Ép kiểu trực tiếp (Basic)Giải pháp 2: Ép kiểu với Try-Except (Robust)Số lượng biếnÍt (chỉ dùng biến chứa giá trị).Nhiều hơn một chút (cần thêm biến cờ hoặc khối điều kiện).Độ gọn codeCực kỳ ngắn gọn.Dài hơn do thêm cấu trúc bẫy lỗi.Khả năng debugKém (dễ văng lỗi ValueError nếu nhập sai).Tốt (kiểm soát được lỗi ngay khi người dùng nhập sai).Lựa chọn: Trong môi trường bệnh viện (nơi cần sự ổn định tuyệt đối), Giải pháp 2 là tối ưu nhất. Vì điều dưỡng trong lúc vội vàng có thể nhập nhầm (ví dụ: nhập chữ vào ô số), try-except sẽ giúp hệ thống không bị "chết" (crash) mà sẽ yêu cầu nhập lại, đảm bảo Monitor luôn nhận được dữ liệu sạch.
+
+    
